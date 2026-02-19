@@ -1,0 +1,306 @@
+/* =========================================
+ * PREMIUM LOADER STYLES
+ * ========================================= */
+#premium-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    background: #0b0b0b;
+    /* Dark Mode Default */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Light Mode Support */
+body:not(.dark-mode) #premium-preloader {
+    background: #ffffff;
+}
+
+/* Noise Texture */
+#premium-preloader::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnPjxmaWx0ZXIgaWQ9J25vaXNlJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC42NSdudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSJ1cmwoI25vaXNlKSIgb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==');
+    pointer-events: none;
+    animation: grain 0.5s steps(10) infinite;
+    opacity: 0.05;
+}
+
+@keyframes grain {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    10% {
+        transform: translate(-5%, -10%);
+    }
+
+    20% {
+        transform: translate(-15%, 5%);
+    }
+
+    30% {
+        transform: translate(7%, -25%);
+    }
+
+    40% {
+        transform: translate(-5%, 25%);
+    }
+
+    50% {
+        transform: translate(-15%, 10%);
+    }
+
+    60% {
+        transform: translate(15%, 0%);
+    }
+
+    70% {
+        transform: translate(0%, 15%);
+    }
+
+    80% {
+        transform: translate(3%, 35%);
+    }
+
+    90% {
+        transform: translate(-10%, 10%);
+    }
+}
+
+.preloader-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* Main Title */
+.preloader-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    /* For split reveal */
+    display: inline-block;
+}
+
+body:not(.dark-mode) .preloader-title {
+    color: #000;
+}
+
+.preloader-title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Shine Effect */
+.preloader-title::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+    transform: skewX(-25deg);
+    animation: shineSweep 0.8s ease-in-out forwards;
+    animation-delay: 0.4s;
+    pointer-events: none;
+}
+
+body:not(.dark-mode) .preloader-title::after {
+    background: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+}
+
+/* Subtitle */
+.preloader-subtitle {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 10px;
+    opacity: 0;
+    filter: blur(5px);
+    animation: blurFadeIn 0.8s ease-out forwards;
+    animation-delay: 0.4s;
+}
+
+body:not(.dark-mode) .preloader-subtitle {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+/* Progress Bar */
+.loader-bar-container {
+    width: 200px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 30px auto 10px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    opacity: 0;
+    animation: simpleFadeIn 0.5s forwards;
+    animation-delay: 1.2s;
+}
+
+body:not(.dark-mode) .loader-bar-container {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: progressFill 0.5s ease-out forwards;
+    animation-delay: 1.2s;
+}
+
+body:not(.dark-mode) .loader-bar {
+    background: #000;
+    box-shadow: none;
+}
+
+/* Pulsing Dots */
+.loader-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    animation: simpleFadeIn 0.5s forwards;
+    animation-delay: 1.2s;
+}
+
+.loader-dots span {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: dotBounce 0.6s infinitealternate;
+}
+
+body:not(.dark-mode) .loader-dots span {
+    background: #000;
+}
+
+.loader-dots span:nth-child(1) {
+    animation-delay: 1.2s;
+}
+
+.loader-dots span:nth-child(2) {
+    animation-delay: 1.3s;
+}
+
+.loader-dots span:nth-child(3) {
+    animation-delay: 1.4s;
+}
+
+/* Exit Animation */
+body.loaded #premium-preloader {
+    animation: loaderExit 0.3s ease-in forwards;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+}
+
+body:not(.dark-mode) .preloader-title span {
+    /* No glow in light mode */
+    text-shadow: none !important;
+}
+
+@keyframes shineSweep {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 200%;
+        opacity: 0;
+    }
+}
+
+@keyframes blurFadeIn {
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes simpleFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes progressFill {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes dotBounce {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes loaderExit {
+    to {
+        opacity: 0;
+        transform: scale(0.98);
+        filter: blur(6px);
+        visibility: hidden;
+    }
+}
+
+/* Response */
+@media (max-width: 768px) {
+    .preloader-title {
+        font-size: 1.8rem;
+    }
+
+    .preloader-subtitle {
+        font-size: 0.7rem;
+    }
+}
